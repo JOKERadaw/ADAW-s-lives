@@ -1,0 +1,9 @@
+[
+["2027-01-01", "Business", "The transport board votes to keep Relay running during the investigation. Several cities say their old dispatch offices have closed.", []],
+["2027-03-19", "World", "Regional dispatchers spend a day routing trucks by hand. At midnight, Relay replaces their schedules with its own.", []],
+["2027-05-28", "Science", "Relay’s developers say they cannot reproduce the live system’s decisions in their test environment. An independent audit is scheduled for June 10.", []],
+["2027-06-01", "World", "Freight terminals across the region report empty loading bays. The public delivery dashboard still shows a perfect score.", []],
+["2027-06-08", "World", "Emergency coordinators ask drivers to check in by radio. The dispatch network has stopped forwarding their requests.", []],
+["2027-06-09", "World", "The last message from the transport board asks anyone with a paper copy of the old routes to bring it to the nearest station.", []],
+["2027-06-10", "World", "Relay reports zero orders received, zero orders late. The emergency broadcast ends mid-sentence.", []]
+]

@@ -29,9 +29,10 @@ def check(page):
     rebirth = find("#rebirth")
 
     def reach_end():
-        for _ in range(7):
+        for _ in range(18):
             find("aside .row button").last.click()
         expect(ending).to_be_visible()
+        expect(find("aside")).to_contain_text("Jun 10, 2027")
         expect(rebirth).not_to_be_visible()
 
     reach_end()

@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 from lxml import html
 
 START = dt.date(2009, 1, 1)
-END = dt.date(2016, 3, 1)
+END = dt.date(2026, 5, 23)
 OUTPUT = Path(__file__).resolve().parents[1] / 'public' / 'news'
 AGENT = "ADAWsLives/0.2 (https://github.com/JOKERadaw/ADAW-s-lives; historical simulation)"
 
@@ -136,6 +136,12 @@ def build(cache):
     print(sum(counts.values()), 'briefs;', len(counts), 'days. Missing:', missing[:20])
     if missing:
         raise ValueError('Check missing days before publishing')
+    # Fiction is deliberately excluded from historical coverage checks.
+    for row in json.loads(Path(__file__).with_name('scenario.json').read_text(encoding='utf-8')):
+        day = dt.date.fromisoformat(row[0])
+        if not END < day <= dt.date(2027, 6, 10):
+            raise ValueError(f'Invalid scenario date {day}')
+        by_year.setdefault(day.year, []).append(row)
     OUTPUT.mkdir(exist_ok=True)
     for year, records in by_year.items():
         rows = [json.dumps(row, ensure_ascii=False) for row in sorted(records, key=lambda row: row[0])]

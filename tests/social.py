@@ -67,7 +67,7 @@ def check(page):
     page.set_viewport_size({"width": 375, "height": 750})
     for target in ["section", "footer", ".network"]:
         assert find(target).evaluate("e => e.scrollWidth <= e.clientWidth"), target
-    for _ in range(6):
+    for _ in range(17):
         expect(find("#rebirth")).not_to_be_visible()
         find("aside .row button").last.click()
     expect(find("#rebirth")).to_be_visible(timeout=8000)

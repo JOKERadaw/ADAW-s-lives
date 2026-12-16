@@ -55,7 +55,8 @@ let s = JSON.parse(localStorage.getItem(key)) || fresh(1),
   prices,
   days,
   quote;
-const end = "2016-03-01";
+const historicalThrough = "2026-05-23";
+const end = "2027-06-10";
 function openApp(i) {
   app = i;
   main.style.cssText = "";
@@ -137,7 +138,7 @@ function market() {
  ${
    p
      ? `<svg width="100%" height="95" viewBox="0 0 500 95" preserveAspectRatio="none"><polygon points="0,95 ${line} 500,95" fill="#ecf6ff"/><polyline points="${line}" stroke="#2977ca" stroke-width="3" fill="none"/></svg>
- <em>Last ${points.length} observations · ${i === 4 ? "USD" : "Adjusted series"} · Simulated trading</em>
+ <em>Last ${points.length} observations · ${i === 4 ? "USD" : "Adjusted series"} · ${s.d > historicalThrough ? "Simulated prices since May 24, 2026" : "Simulated trading"}</em>
  <p>Position &nbsp; ${s.units[i].toLocaleString("en-US", { maximumFractionDigits: 6 })} units · ${money(s.units[i] * p)}</p>
  <div class="row"><label>$ <input id="amount" type="number" step=".01" min=".01" value="${Math.min(100, Math.floor(s.cash))}"></label>
  <button class="primary" onclick="trade(false)">Buy</button><button onclick="trade(true)" ${s.units[i] ? "" : "disabled"}>Sell all</button></div><p id="status" role="status"></p>`
@@ -162,7 +163,7 @@ function content(total) {
       return social.feed();
     case 5:
       return `<article><h1>${date(s.d)}</h1><p>Life ${s.life} · Net worth ${money(total)}</p>
-      ${s.d === end ? '<p>You’ve reached the end of this life. Your notebook carries over.</p><button class="primary" onclick="offerRebirth()">Begin another life</button>' : "<p>Advance time using the desktop clock. This life ends on March 1, 2016.</p>"}</article>`;
+      ${s.d === end ? '<p>You’ve reached the end of this life. Your notebook carries over.</p><button class="primary" onclick="offerRebirth()">Begin another life</button>' : "<p>Advance time using the desktop clock. This life ends on June 10, 2027.</p>"}</article>`;
   }
 }
 const rebirth = $("#rebirth");
@@ -214,7 +215,7 @@ function draw() {
   quote = prices[days.at(-1)];
   const total = netWorth();
   $("aside").innerHTML =
-    `<small>LIFE ${String(s.life).padStart(2, "0")}</small><strong>${date(s.d)}</strong><div class="row">${["Day", "Week", "Month", "Year"].map((a, i) => `<button ${s.d === end ? "disabled" : ""} onclick="advance(${["0,1", "0,7", "1", "12"][i]})">+${a}</button>`).join("")}</div><hr><small>NET WORTH</small><strong style="margin:3px 0;font-size:21px">${money(total)}</strong>`;
+    `<small>LIFE ${String(s.life).padStart(2, "0")}${s.d > historicalThrough ? " · SIMULATION" : ""}</small><strong>${date(s.d)}</strong><div class="row">${["Day", "Week", "Month", "Year"].map((a, i) => `<button ${s.d === end ? "disabled" : ""} onclick="advance(${["0,1", "0,7", "1", "12"][i]})">+${a}</button>`).join("")}</div><hr><small>NET WORTH</small><strong style="margin:3px 0;font-size:21px">${money(total)}</strong>`;
   const view = app >= 0 ? content(total) : "";
   $("footer").innerHTML =
     '<button id="start" onclick="openApp(app<0?0:-1)">ADAW</button>' +

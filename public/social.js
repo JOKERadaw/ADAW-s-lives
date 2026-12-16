@@ -291,6 +291,8 @@ const social = (() => {
       )}</span><div><b>${p.name}</b><div class="sub">${p.job}</div></div>`;
   }
   function storyView(story) {
+    if (story?.fiction)
+      return `<blockquote><b>Fiction · ${date(story.day)}</b><br>${esc(story.body)}</blockquote>`;
     return story
       ? `<blockquote><b>${esc(story.topic)} · ${date(story.day)}</b><br>${esc(story.body)}<br><a href="${esc(story.link)}" target="_blank" rel="noopener noreferrer">${story.editor ? "Editor’s source" : "Wikipedia contributors · CC BY-SA 4.0"} ↗</a></blockquote>`
       : "";
@@ -309,6 +311,7 @@ const social = (() => {
       day: story.day,
       link,
       editor: !!story.url,
+      fiction: !!story.fiction,
     };
     openApp(6);
   }

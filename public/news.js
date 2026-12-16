@@ -67,7 +67,15 @@ const journal = (() => {
             const index = text.includes(" artificial intelligence ")
               ? text + "ai "
               : text;
-            return { day, topic, body, labels, url, index };
+            return {
+              day,
+              topic,
+              body,
+              labels,
+              url,
+              index,
+              fiction: day > historicalThrough,
+            };
           }),
         )
         .catch((error) => {
@@ -99,25 +107,32 @@ const journal = (() => {
     row.className = "brief";
     row.innerHTML =
       '<div class="dateline"><strong></strong><time></time></div><p></p><div class="credit"><a target="_blank" rel="noopener noreferrer"></a><span></span><button>+ Notebook</button></div>';
-    row.querySelector("strong").textContent = item.topic;
+    row.querySelector("strong").textContent = item.fiction
+      ? "Fiction · " + item.topic
+      : item.topic;
     const time = row.querySelector("time");
     time.dateTime = item.day;
     time.textContent = date(item.day);
     row.querySelector("p").textContent = item.body;
     const a = row.querySelector("a");
-    a.href = source(item);
-    a.textContent = item.url ? "Source" : "Wikipedia";
-    a.title = "Open external source in a new tab. May contain later updates.";
-    row.querySelector("span").textContent =
-      (item.url ? "Editor’s brief · " : "") + item.labels.join(", ");
-    const clipping =
-      item.day +
-      " · " +
-      item.body +
-      "\n" +
-      (item.url ? item.labels[0] : "Wikipedia contributors · CC BY-SA 4.0") +
-      " · " +
-      a.href;
+    const credit = row.querySelector("span");
+    let citation;
+    if (item.fiction) {
+      a.remove();
+      citation = "ADAW’s Lives · Fictional scenario";
+      credit.textContent = citation;
+    } else {
+      a.href = source(item);
+      a.textContent = item.url ? "Source" : "Wikipedia";
+      a.title = "Open external source in a new tab. May contain later updates.";
+      credit.textContent =
+        (item.url ? "Editor’s brief · " : "") + item.labels.join(", ");
+      citation =
+        (item.url ? item.labels[0] : "Wikipedia contributors · CC BY-SA 4.0") +
+        " · " +
+        a.href;
+    }
+    const clipping = item.day + " · " + item.body + "\n" + citation;
     const save = row.querySelector("button");
     function saved() {
       save.textContent = "✓ Saved";
@@ -137,7 +152,7 @@ const journal = (() => {
     const share = document.createElement("button");
     share.textContent = "Share";
     share.className = "share";
-    share.onclick = () => social.attach(item, a.href);
+    share.onclick = () => social.attach(item, item.fiction ? "" : a.href);
     if (s.d < end) row.querySelector(".credit").append(share);
     return row;
   }
@@ -219,7 +234,8 @@ const journal = (() => {
         " " +
         (hits.length === 1 ? "brief" : "briefs") +
         " through " +
-        date(f.finish || today);
+        date(f.finish || today) +
+        (today > historicalThrough ? " · Fiction after May 23, 2026" : "");
       if (!hits.length) {
         list.innerHTML =
           "<div class='empty'>No matches in this part of the archive. Try fewer words or clear the filters.</div>";
