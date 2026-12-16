@@ -70,7 +70,7 @@ def check(page):
     for _ in range(6):
         expect(find("#rebirth")).not_to_be_visible()
         find("aside .row button").last.click()
-    expect(find("#rebirth")).to_be_visible()
+    expect(find("#rebirth")).to_be_visible(timeout=8000)
     find("#rebirth [value=cancel]").click()
     assert followers == page.evaluate("s.social.followers")
     find("main article button").click()

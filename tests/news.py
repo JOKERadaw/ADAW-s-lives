@@ -48,7 +48,7 @@ def check(page):
     expect(first).to_contain_text("OpenAI announces")
     expect(first.locator('a')).to_have_attribute("href", "https://openai.com/index/introducing-openai/")
     find("aside .row button").last.click()
-    expect(find("#rebirth")).to_be_visible()
+    expect(find("#rebirth")).to_be_visible(timeout=8000)
     page.reload()
     find("#rebirth [value=cancel]").click()
     news.click()

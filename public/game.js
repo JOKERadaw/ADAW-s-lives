@@ -86,7 +86,7 @@ function advance(months, days = 0) {
     s.cash += pay;
     s.log.unshift(date(next) + " · Income +" + money(pay));
   }
-  if (next === end) finishLife();
+  if (next === end) finishLife(true);
   else draw();
 }
 function trade(sell) {
@@ -166,7 +166,13 @@ function content(total) {
   }
 }
 const rebirth = $("#rebirth");
-function finishLife() {
+function finishLife(playEnding = false) {
+  // Save the final tick before playing. Reloading skips the sequence.
+  if (playEnding) {
+    draw();
+    playShutdown(() => finishLife());
+    return;
+  }
   openApp(5);
   offerRebirth();
 }

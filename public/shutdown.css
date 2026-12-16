@@ -1,0 +1,178 @@
+body {
+  background: #000;
+}
+#desktop {
+  position: fixed;
+  inset: 0;
+  background: #213b71;
+}
+#shutdown {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  overflow: hidden;
+}
+#shutdown::backdrop {
+  background: transparent;
+}
+.shutdown-controls {
+  animation: fade-out 0.18s 3.18s forwards;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+}
+.shutdown-controls button {
+  background: #030b17ba;
+  border: 1px solid #ffffff4d;
+  color: #d9e8f4;
+}
+.shutdown-controls button:focus-visible {
+  outline: 2px solid #b1dbff;
+}
+.power-cut #desktop {
+  animation: power-down 3.05s linear forwards;
+}
+.power-cut #desktop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(transparent 0 2px, #03121d59 3px 4px),
+    radial-gradient(ellipse at center, transparent 30%, #000914c4 100%);
+  animation: interference 2.8s linear both;
+}
+.power-cut #desktop::before {
+  content: "SIGNAL LOST";
+  z-index: 1;
+  position: absolute;
+  top: 11%;
+  left: 7%;
+  padding: 0.55em 0.85em;
+  color: #c9fff0;
+  background: #010f16df;
+  border: 1px solid #97ffe584;
+  font: 700 clamp(14px, 2.1vw, 30px) monospace;
+  text-shadow: 0 0 8px #48d6a5;
+  letter-spacing: 0.13em;
+  animation: signal 2.8s both;
+}
+@keyframes signal {
+  0%,
+  32% {
+    opacity: 0;
+  }
+  38%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes interference {
+  from {
+    opacity: 0;
+    background-position: 0 0;
+  }
+  to {
+    opacity: 1;
+    background-position: 0 96px;
+  }
+}
+@keyframes power-down {
+  0% {
+    transform: scale(1);
+    filter: none;
+  }
+  42% {
+    transform: scale(1.03);
+    filter: saturate(0.6) brightness(0.84);
+  }
+  86% {
+    transform: scale(1.05);
+    filter: saturate(0.18) brightness(0.62);
+  }
+  91% {
+    transform: scale(1.04, 0.92);
+  }
+  97% {
+    transform: scale(0.97, 0.004);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.9, 0);
+    opacity: 0;
+    filter: brightness(0.5);
+  }
+}
+.phosphor {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #b9edff 12%,
+    white 50%,
+    #b9edff 88%,
+    transparent
+  );
+  box-shadow:
+    0 0 12px #9ce1ff,
+    0 0 30px #699fff;
+  animation: collapse 0.58s 2.91s both;
+}
+@keyframes collapse {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    transform: scale(1, 1);
+    opacity: 0.9;
+  }
+  64% {
+    transform: scale(0.006, 1.6);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(0.001, 0.2);
+    opacity: 0;
+  }
+}
+#rebirth::backdrop {
+  background: #000;
+}
+#rebirth[open] {
+  animation: wake 0.55s ease-out both;
+}
+@keyframes wake {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .power-cut #desktop {
+    animation: fade-out 2.9s ease-in both;
+  }
+  .power-cut #desktop::after,
+  .phosphor {
+    display: none;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}

@@ -7,11 +7,21 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="news.css" />
   <link rel="stylesheet" href="social.css" />
-  <canvas id="sky"></canvas>
-  <nav></nav>
-  <aside></aside>
-  <main></main>
-  <footer></footer>
+  <link rel="stylesheet" href="shutdown.css" />
+  <div id="desktop">
+    <canvas id="sky"></canvas>
+    <nav></nav>
+    <aside></aside>
+    <main></main>
+    <footer></footer>
+  </div>
+  <dialog id="shutdown" aria-label="Computer shutting down">
+    <div class="phosphor" aria-hidden="true"></div>
+    <div class="shutdown-controls">
+      <button id="mute-ending">Mute</button>
+      <button id="skip-ending" autofocus>Skip</button>
+    </div>
+  </dialog>
   <dialog id="rebirth" aria-labelledby="life-title">
     <form method="dialog">
       <div class="bar"><b id="life-summary"></b></div>
@@ -35,5 +45,6 @@
   <script src="sky.js"></script>
   <script src="news.js"></script>
   <script src="social.js"></script>
+  <script src="shutdown.js"></script>
   <script src="game.js"></script>
 </html>
