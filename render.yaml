@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: adaws-lives
+    runtime: static
+    buildCommand: echo Ready
+    staticPublishPath: ./public

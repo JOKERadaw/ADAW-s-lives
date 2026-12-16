@@ -1,0 +1,15 @@
+# ADAW’s Lives
+
+It’s January 1, 2010. You have $1,000 and memories of the future. What do you buy first?
+
+Run `python3 -m http.server 3000 --directory public` and visit http://localhost:3000. No sign-in or API keys. For Render, create a Blueprint from this repository using render.yaml. Alternatively choose Static Site, build command `echo Ready`, publish directory `public`.
+
+Open Exchange, select an asset and enter dollars. Advance the desktop clock to earn $500 per month crossed. Check Bank for activity and News for dated stories. Calendar starts another life. Saves and notes live only in this browser on this origin. Clearing site data removes them.
+
+### Data and limits
+
+The sample runs through March 1, 2016. [Plotly stockdata.csv](https://github.com/plotly/datasets/blob/master/stockdata.csv) provides historical series for AAPL, MSFT, SBUX and IBM. Values are rounded to four decimals and used as game units, not original share quotes. Bitcoin uses PriceUSD from [Coin Metrics Community Data](https://github.com/coinmetrics/data) beginning July 18, 2010. Attribution to Coin Metrics under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Review source rights before redistribution or commercial use.
+
+The simulator carries the latest stock observation across closures. Fractional trades execute immediately with unlimited liquidity, no fees, taxes or market impact. Early Bitcoin profits can therefore be wildly unrealistic. News is a short editorial selection. All money and mail are fictional.
+
+See [Design](DESIGN.md) and [Contributing](CONTRIBUTING.md).
