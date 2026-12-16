@@ -4,7 +4,7 @@ It’s January 1, 2010. You have $1,000 and memories of the future. What do you 
 
 Run `python3 -m http.server 3000 --directory public` and visit http://localhost:3000. No sign-in or API keys. For Render, create a Blueprint from this repository using render.yaml. Alternatively choose Static Site, build command `echo Ready`, publish directory `public`.
 
-Open Exchange, select an asset and enter dollars. Advance the desktop clock to earn $500 per month crossed. Check Bank for activity and News for dated stories. Calendar starts another life. Saves and notes live only in this browser on this origin. Clearing site data removes them.
+Open Exchange, select an asset and enter dollars. Advance the desktop clock to earn $500 per month crossed. Check Bank for activity and News for dated stories. On March 1, 2016, **Begin another life** appears automatically. Choose **Review life** to look around first, then reopen the prompt from Calendar. You can leave a note for your next life before confirming. Saves and notes live only in this browser on this origin. Clearing site data removes them.
 
 ### Meet people
 

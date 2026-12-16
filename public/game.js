@@ -86,7 +86,7 @@ function advance(months, days = 0) {
     s.cash += pay;
     s.log.unshift(date(next) + " · Income +" + money(pay));
   }
-  if (next === end) openApp(5);
+  if (next === end) finishLife();
   else draw();
 }
 function trade(sell) {
@@ -161,22 +161,52 @@ function content(total) {
     case 6:
       return social.feed();
     case 5:
-      return `<article><h1>${date(s.d)}</h1>${s.d === end ? "<p>You reached the end of the prototype.</p>" : "<p>Advance time using the desktop clock.</p>"}<p>Life ${s.life} · Net worth ${money(total)}</p><p>Archive ends March 1, 2016. Only your notebook survives a restart.</p><button onclick="restart()">Begin another life</button></article>`;
+      return `<article><h1>${date(s.d)}</h1><p>Life ${s.life} · Net worth ${money(total)}</p>
+      ${s.d === end ? '<p>You’ve reached the end of this life. Your notebook carries over.</p><button class="primary" onclick="offerRebirth()">Begin another life</button>' : "<p>Advance time using the desktop clock. This life ends on March 1, 2016.</p>"}</article>`;
   }
 }
-function restart() {
-  if (confirm("Reset your money and date? Your notes will stay.")) {
-    s = fresh(s.life + 1);
-    selected = 0;
-    journal.reset();
-    social.reset();
-    openApp(0);
+const rebirth = $("#rebirth");
+function finishLife() {
+  openApp(5);
+  offerRebirth();
+}
+function offerRebirth() {
+  if (s.d !== end) return;
+  $("#life-stats").textContent =
+    "Net worth " +
+    money(netWorth()) +
+    " · " +
+    (s.social?.followers || 0) +
+    " followers";
+  $("#life-summary").textContent = "Life " + s.life + " · " + date(s.d);
+  rebirth.returnValue = "";
+  rebirth.showModal();
+}
+rebirth.onclose = () => {
+  if (rebirth.returnValue !== "begin") return;
+  const note = $("#reflection").value.trim();
+  if (note) {
+    localStorage.notes = [
+      localStorage.notes,
+      $("#life-summary").textContent + "\n" + note,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
   }
+  $("#reflection").value = "";
+  s = fresh(s.life + 1);
+  selected = 0;
+  journal.reset();
+  social.reset();
+  openApp(0);
+};
+function netWorth() {
+  return s.units.reduce((a, n, i) => a + n * quote[i], s.cash);
 }
 function draw() {
   days = Object.keys(prices).filter((k) => k <= s.d);
   quote = prices[days.at(-1)];
-  let total = s.units.reduce((a, n, i) => a + n * quote[i], s.cash);
+  const total = netWorth();
   $("aside").innerHTML =
     `<small>LIFE ${String(s.life).padStart(2, "0")}</small><strong>${date(s.d)}</strong><div class="row">${["Day", "Week", "Month", "Year"].map((a, i) => `<button ${s.d === end ? "disabled" : ""} onclick="advance(${["0,1", "0,7", "1", "12"][i]})">+${a}</button>`).join("")}</div><hr><small>NET WORTH</small><strong style="margin:3px 0;font-size:21px">${money(total)}</strong>`;
   const view = app >= 0 ? content(total) : "";
@@ -200,7 +230,7 @@ function draw() {
     if (app === 0) social.bindMail();
     if (app === 3) journal.mount($("#journal"), s.d);
     if (app === 4) {
-      let note = $("textarea");
+      let note = $("main textarea");
       note.value = localStorage.notes || "";
       note.oninput = () => (localStorage.notes = note.value);
     }
@@ -242,7 +272,8 @@ fetch("history.json")
           `<button onclick="${i === 0 ? "social.inbox()" : "openApp(" + i + ")"}">${icon(i)}${a}</button>`,
       )
       .join("");
-    draw();
+    if (s.d === end) finishLife();
+    else draw();
   })
   .catch((e) => {
     main.textContent =

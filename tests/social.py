@@ -13,7 +13,7 @@ def check(page):
     find = page.locator
     social = find("footer [title=Social]")
     mail = find("footer [title=Mail]")
-    day = find("aside button").first
+    day = find("aside .row button").first
     post = find(".compose textarea")
     send = find(".compose .primary")
     social.click()
@@ -56,7 +56,7 @@ def check(page):
     find(".compose select").select_option("0,1")
     send.click()
     expect(find(".forecast")).to_contain_text("Feb 4, 2010")
-    find("aside button").last.click()
+    find("aside .row button").last.click()
     expect(find(".forecast")).not_to_contain_text("Check on")
     record = page.evaluate("s.social.posts.at(-1).call")
     assert record["close"] == page.evaluate("prices['2010-02-04'][0]")
@@ -67,8 +67,17 @@ def check(page):
     page.set_viewport_size({"width": 375, "height": 750})
     for target in ["section", "footer", ".network"]:
         assert find(target).evaluate("e => e.scrollWidth <= e.clientWidth"), target
-    find("footer [title=Calendar]").click()
-    find("article button").click()
+    for _ in range(6):
+        expect(find("#rebirth")).not_to_be_visible()
+        find("aside .row button").last.click()
+    expect(find("#rebirth")).to_be_visible()
+    find("#rebirth [value=cancel]").click()
+    assert followers == page.evaluate("s.social.followers")
+    find("main article button").click()
+    find("#rebirth .primary").click()
+    expect(find("footer span")).to_contain_text("Life 2")
+    expect(find("aside")).to_contain_text("Jan 1, 2010")
+    expect(find("aside")).to_contain_text("$1,000.00")
     social.click()
     expect(find(".socialHead")).to_contain_text("0 followers")
     expect(find(".forecast")).to_have_count(0)

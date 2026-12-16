@@ -12,6 +12,26 @@
   <aside></aside>
   <main></main>
   <footer></footer>
+  <dialog id="rebirth" aria-labelledby="life-title">
+    <form method="dialog">
+      <div class="bar"><b id="life-summary"></b></div>
+      <article>
+        <h1 id="life-title">This life has ended</h1>
+        <p id="life-stats"></p>
+        <p>
+          You’ll return to January 1, 2010 with $1,000. Your investments, posts,
+          followers and conversations will reset.
+        </p>
+        <p><b>Your notebook stays with you.</b></p>
+        <label for="reflection">What do you want to remember? (optional)</label>
+        <textarea id="reflection" maxlength="1000"></textarea>
+      </article>
+      <div class="bar bottom">
+        <button value="cancel" autofocus>Review life</button>
+        <button class="primary" value="begin">Begin another life</button>
+      </div>
+    </form>
+  </dialog>
   <script src="sky.js"></script>
   <script src="news.js"></script>
   <script src="social.js"></script>

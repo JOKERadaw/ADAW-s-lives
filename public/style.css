@@ -321,3 +321,30 @@ aside button {
 aside strong {
   overflow-wrap: anywhere;
 }
+#rebirth {
+  width: min(440px, 94vw);
+  padding: 0;
+  color: #173451;
+  border: 4px solid #bdd7f1;
+  border-radius: 10px;
+  box-shadow: 0 15px 48px #03173560;
+}
+#rebirth::backdrop {
+  background: #05193685;
+  backdrop-filter: blur(3px);
+}
+#rebirth textarea {
+  margin-top: 7px;
+  height: 85px;
+  resize: vertical;
+}
+#rebirth .bottom {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+@media (max-width: 420px) {
+  #rebirth button {
+    padding: 7px;
+  }
+}
