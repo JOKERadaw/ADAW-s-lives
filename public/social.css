@@ -1,0 +1,252 @@
+.unread {
+  display: inline-block;
+  padding: 1px 5px;
+  background: #d83231;
+  color: white;
+  border: 1px solid white;
+  margin-left: 2px;
+  border-radius: 20px;
+  font: bold 11px Arial;
+}
+.network {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.socialHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  color: white;
+  background: linear-gradient(#3176a8, #174772);
+  text-shadow: 0 1px #14456c;
+  font-size: 12px;
+  gap: 6px;
+}
+.socialHead h1 {
+  font: bold 23px Georgia;
+  margin: 0;
+}
+.socialHead > div + div {
+  text-align: right;
+}
+.socialHead b {
+  font-size: 15px;
+}
+.compose {
+  padding: 14px 20px;
+  background: #ecf3fa;
+  border-bottom: 1px solid #becfe2;
+}
+.compose textarea {
+  height: 66px;
+  display: block;
+  resize: vertical;
+  min-height: 50px;
+  border: 1px solid #a1b6cf;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 3px #25436115;
+  background: white;
+  padding: 10px;
+  font: 14px/1.45 Arial;
+}
+.composerRow,
+.person {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.composerRow {
+  margin-top: 10px;
+}
+.composerRow select {
+  max-width: 65%;
+  min-width: 0;
+  background: white;
+  border: 1px solid #a1b6cf;
+  padding: 6px;
+  color: #234667;
+  font: inherit;
+  border-radius: 4px;
+}
+.composerRow .primary,
+.person button,
+.person strong {
+  margin-left: auto;
+}
+.person strong {
+  font-size: 12px;
+  background: #e3f2ff;
+  color: #125893;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+.portrait {
+  color: white;
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px 4px #ffffff38,
+    0 1px 1px #0001;
+  font: bold 16px Georgia;
+}
+.entry,
+.mailRow {
+  padding: 16px 20px;
+  border: 0;
+  border-bottom: 1px solid #dce5ed;
+}
+.network p {
+  margin: 8px 0;
+  white-space: pre-wrap;
+  color: #233c50;
+}
+.network .sub,
+.snippet {
+  font-size: 12px;
+  color: #54718a;
+}
+.response,
+.forecast,
+.network blockquote {
+  margin: 9px 0 0;
+  background: #f0f5fa;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.network blockquote {
+  background: white;
+  border: 1px solid #ccdbea;
+  border-left: 3px solid #ca9756;
+  font: 15px/1.4 Georgia;
+  max-height: 140px;
+  overflow: auto;
+}
+.network blockquote a,
+.network blockquote b {
+  font: 12px Arial;
+  color: #35649a;
+}
+.forecast {
+  background: #e2f5ee;
+  color: #145545;
+}
+.mailRow {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: white;
+  border-radius: 0;
+}
+.mailRow:hover {
+  background: #dfedfc;
+}
+.snippet {
+  display: block;
+  margin: 4px 0 0 48px;
+}
+.dialogue {
+  padding: 15px;
+  overflow: auto;
+  max-height: min(310px, 38dvh);
+}
+.message {
+  margin: 0 30px 12px 0;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #eff3f8;
+}
+.message b {
+  font-size: 12px;
+  color: #426587;
+}
+.message.mine {
+  margin: 0 0 12px 30px;
+  background: #ddf0ff;
+}
+.credit button.share {
+  margin-left: 0;
+}
+@media (max-height: 780px) {
+  nav {
+    gap: 2px;
+    max-height: calc(100dvh - 83px);
+    overflow: auto;
+  }
+  nav svg {
+    width: 42px;
+  }
+}
+@media (max-width: 970px) {
+  nav {
+    max-height: calc(100dvh - 155px);
+    overflow: auto;
+  }
+  footer button {
+    position: relative;
+  }
+  .unread {
+    position: absolute;
+    right: -3px;
+    top: -5px;
+  }
+}
+@media (max-width: 600px) {
+  .entry,
+  .compose,
+  .socialHead,
+  .mailRow {
+    padding: 12px;
+  }
+  .network button,
+  .composerRow select {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .socialHead h1 {
+    font-size: 19px;
+  }
+  .person,
+  .composerRow {
+    gap: 6px;
+  }
+  .credit {
+    flex-wrap: wrap;
+  }
+  .credit span {
+    flex: 1;
+  }
+  .portrait {
+    min-width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  .snippet {
+    margin-left: 39px;
+  }
+  footer button {
+    padding: 3px;
+  }
+}
+@media (max-width: 370px) {
+  footer svg {
+    width: 16px;
+  }
+  footer {
+    gap: 0;
+  }
+  footer button {
+    padding: 2px;
+  }
+}
+.decisions {
+  display: grid;
+  gap: 7px;
+}
+.decisions button {
+  text-align: left;
+}

@@ -29,7 +29,7 @@ def check(page):
     find('[name=finish]').fill('2010-01-26')
     expect(results).to_contain_text("No matches")
     find('[name=finish]').fill('2010-01-27')
-    first.locator("button").click()
+    first.get_by_role("button", name="+ Notebook").click()
     find('footer [title=Notebook]').click()
     assert "iPad" in find("textarea").input_value()
     news.click()

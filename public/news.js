@@ -134,6 +134,11 @@ const journal = (() => {
         save.textContent = "Storage full";
       }
     };
+    const share = document.createElement("button");
+    share.textContent = "Share";
+    share.className = "share";
+    share.onclick = () => social.attach(item, a.href);
+    if (s.d < end) row.querySelector(".credit").append(share);
     return row;
   }
 

@@ -6,6 +6,14 @@ Run `python3 -m http.server 3000 --directory public` and visit http://localhost:
 
 Open Exchange, select an asset and enter dollars. Advance the desktop clock to earn $500 per month crossed. Check Bank for activity and News for dated stories. Calendar starts another life. Saves and notes live only in this browser on this origin. Clearing site data removes them.
 
+### Meet people
+
+Open **Social**, write a post and advance a day. You can attach a news item using **Share** in News or make a 30-day forecast from Social. Check your reactions and open **Mail** to reply privately. Your audience will grow or shrink with your track record.
+
+Try sending Maya a message with **Suggest research** selected. Advance one day, pick a test for her lab, then advance another day to see the result. To grow your audience, share a news brief or get a forecast right and then ask a contact for an introduction.
+
+The three characters and their experiments are fictional. Their replies use keywords, choices and local game state. No external accounts, AI service or real recipients are connected.
+
 ### Search the past
 
 Open **News** or select **Search news** in Exchange. Search company names, people, tickers or source labels. Multiple words must all match. Put a phrase in double quotes to keep words together. Filter by topic and dates, follow the current day with **Dates → Today**, or sort oldest first. **+ Notebook** saves a clipping and citation across lives.

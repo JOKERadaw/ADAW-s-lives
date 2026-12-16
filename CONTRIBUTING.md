@@ -26,4 +26,5 @@ With the local server running, run the browser checks in a second terminal.
 .venv/bin/python -m pip install playwright
 .venv/bin/python -m playwright install chromium
 .venv/bin/python tests/news.py
+.venv/bin/python tests/social.py
 ```
