@@ -167,6 +167,9 @@ function content(total) {
   }
 }
 const rebirth = $("#rebirth");
+$("#real-world").ontoggle = (event) => {
+  if (event.target.open) event.target.scrollIntoView({ block: "start" });
+};
 function finishLife(playEnding = false) {
   // Save the final tick before playing. Reloading skips the sequence.
   if (playEnding) {
@@ -186,8 +189,10 @@ function offerRebirth() {
     (s.social?.followers || 0) +
     " followers";
   $("#life-summary").textContent = "Life " + s.life + " · " + date(s.d);
+  $("#real-world").open = false;
   rebirth.returnValue = "";
   rebirth.showModal();
+  $("#rebirth article").scrollTop = 0;
 }
 rebirth.onclose = () => {
   if (rebirth.returnValue !== "begin") return;
@@ -238,6 +243,12 @@ function draw() {
     if (app === 3) journal.mount($("#journal"), s.d);
     if (app === 4) {
       let note = $("main textarea");
+      if (s.life > 1) {
+        const links = $("#real-world").cloneNode(true);
+        links.removeAttribute("id");
+        links.open = false;
+        note.parentElement.append(links);
+      }
       note.value = localStorage.notes || "";
       note.oninput = () => (localStorage.notes = note.value);
     }

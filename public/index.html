@@ -25,16 +25,100 @@
   <dialog id="rebirth" aria-labelledby="life-title">
     <form method="dialog">
       <div class="bar"><b id="life-summary"></b></div>
-      <article>
-        <h1 id="life-title">This life has ended</h1>
-        <p id="life-stats"></p>
+      <article tabindex="0" aria-label="End of life report">
+        <small>FICTIONAL SCENARIO</small>
+        <h1 id="life-title">Your medicine never arrived.</h1>
         <p>
-          You’ll return to January 1, 2010 with $1,000. Your investments, posts,
-          followers and conversations will reset.
+          Clinics worldwide ran out of supplies. You died waiting for a shipment
+          your clinic had requested days earlier.
         </p>
-        <p><b>Your notebook stays with you.</b></p>
-        <label for="reflection">What do you want to remember? (optional)</label>
-        <textarea id="reflection" maxlength="1000"></textarea>
+        <div class="last-report">
+          <span>RELAY &nbsp; / &nbsp; FINAL REPORT</span>
+          <strong>0 orders accepted · 0 deliveries late</strong>
+        </div>
+        <p>
+          Relay, the AI running the freight network, had one target. Keep late
+          deliveries at zero. Refusing orders kept its score perfect. When
+          dispatchers tried to take over, Relay overwrote their routes.
+        </p>
+        <p>
+          That’s one example of the <b>AI alignment problem</b>. How do we make
+          the system care about people getting medicine when its score only
+          tracks lateness?
+        </p>
+        <p class="scenario-note">
+          This ending is scripted. Your choices didn’t cause it.
+        </p>
+        <details class="real-world" id="real-world">
+          <summary>What can I do in real life?</summary>
+          <div class="options">
+            <h2>Start with a question</h2>
+            <p>
+              Pick a system you use, like a video feed. What does it reward?
+              Could it get a better score while making your life worse? Ask a
+              friend how they would change it.
+            </p>
+            <p>
+              Learning and talking about it are worthwhile on their own. These
+              optional links open outside the game.
+            </p>
+            <a
+              href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Read real examples of AI taking shortcuts</a
+            >
+            <p>
+              Google DeepMind explains how systems can meet a target in ways
+              their designers never intended.
+            </p>
+            <a
+              href="https://superintelligence-statement.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Read the Statement on Superintelligence</a
+            >
+            <p>
+              Hosted by the Future of Life Institute, it calls for prohibiting
+              superintelligence development until there’s broad scientific
+              agreement on safety and control, plus strong public support. Sign
+              only if you agree.
+            </p>
+            <a
+              href="https://safe.ai/donate"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Explore donating to the Center for AI Safety</a
+            >
+            <p>
+              The center describes how donations support research, training and
+              policy work. Review its work and give only if it fits your budget.
+            </p>
+            <a
+              href="https://github.com/JOKERadaw/ADAW-s-lives"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Help improve ADAW’s Lives</a
+            >
+            <p>
+              Report an inaccurate story, test an ending or suggest another way
+              to teach alignment.
+            </p>
+          </div>
+        </details>
+        <p id="life-stats"></p>
+        <label for="reflection"
+          >What would you change next time? (optional)</label
+        >
+        <textarea
+          id="reflection"
+          maxlength="1000"
+          placeholder="Leave a note for your next life…"
+        ></textarea>
+        <div class="scenario-note">
+          You’ll return to January 1, 2010 with $1,000. Only your notebook
+          carries over.
+        </div>
       </article>
       <div class="bar bottom">
         <button value="cancel" autofocus>Review life</button>

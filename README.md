@@ -6,6 +6,10 @@ Run `python3 -m http.server 3000 --directory public` and visit http://localhost:
 
 Open Exchange, select an asset and enter dollars. Advance the desktop clock to earn $500 per month crossed. Check Bank for activity and News for dated stories. On June 10, 2027, the desktop shakes and powers down with sound before **Begin another life** appears. Use **Mute**, **Skip** or Escape during the sequence. Reduced motion replaces the shake and collapse with a fade. Reloading a finished life goes straight to the prompt. Choose **Review life** to look around first, then reopen the prompt from Calendar. You can leave a note for your next life before confirming. Saves and notes live only in this browser on this origin. Clearing site data removes them.
 
+### After the blackout
+
+The end-of-life report explains the fictional cause of death and how an AI can meet a target while failing the people it serves. Expand **What can I do in real life?** for a discussion prompt and optional external resources. These also appear in Notebook after your first rebirth. The game never asks for payment or personal details. Signing and donating happen on third-party sites, with no effect on gameplay.
+
 ### Meet people
 
 Open **Social**, write a post and advance a day. You can attach a news item using **Share** in News or make a 30-day forecast from Social. Check your reactions and open **Mail** to reply privately. Your audience will grow or shrink with your track record.

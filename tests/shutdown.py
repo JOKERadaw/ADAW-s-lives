@@ -44,11 +44,22 @@ def check(page):
     page.wait_for_function("level() > 0.01", timeout=1200)
     page.wait_for_function("getComputedStyle(document.querySelector('#desktop')).opacity === '0'")
     expect(rebirth).to_be_visible(timeout=6000)
+    expect(rebirth).to_contain_text("AI alignment problem")
+    expect(rebirth).to_contain_text("Your medicine never arrived")
+    find("#real-world summary").click()
+    expect(find("#real-world a")).to_have_count(4)
+    for link in find("#real-world a").all():
+        assert link.get_attribute("href").startswith("https://")
+        assert link.get_attribute("target") == "_blank"
+        assert "noopener" in link.get_attribute("rel")
     assert page.evaluate("mix.context.state") == "closed"
     page.reload()
     expect(rebirth).to_be_visible()
     expect(ending).not_to_be_visible()
     find("#rebirth .primary").click()
+    find('footer [title=Notebook]').click()
+    find("main summary").click()
+    expect(find("main .real-world a")).to_have_count(4)
     page.emulate_media(reduced_motion="reduce")
     reach_end()
     assert page.evaluate("getComputedStyle(document.querySelector('#desktop')).animationName") == "fade-out"
