@@ -1,0 +1,81 @@
+"""Run against the local game with python tests/news.py."""
+import os
+import shutil
+from playwright.sync_api import sync_playwright, expect
+
+
+def check(page):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(error))
+    page.on("dialog", lambda dialog: dialog.accept())
+    page.goto(os.getenv("GAME_URL", "http://localhost:3000"))
+    find = page.locator
+    news = find('footer [title=News]')
+    query = find('[name=query]')
+    results = find('.results')
+    first = find('.brief').first
+    news.click()
+    expect(first.locator("time")).to_have_attribute("datetime", "2010-01-01")
+    query.fill("iPad")
+    expect(results).to_contain_text("No matches")
+    find('aside button').nth(2).click()
+    expect(first).to_contain_text("Steve Jobs")
+    expect(first.locator("a")).to_have_attribute(
+        "href", "https://en.wikipedia.org/wiki/Portal:Current_events/2010_January_27")
+    find('[name=topic]').select_option('Sport')
+    expect(results).to_contain_text("No matches")
+    find('[name=topic]').select_option('Science')
+    find('.range').click()
+    find('[name=finish]').fill('2010-01-26')
+    expect(results).to_contain_text("No matches")
+    find('[name=finish]').fill('2010-01-27')
+    first.locator("button").click()
+    find('footer [title=Notebook]').click()
+    assert "iPad" in find("textarea").input_value()
+    news.click()
+    find('.tools button[type=reset]').click()
+    find('.pager button').last.click()
+    expect(find(".pager")).to_contain_text("Page 2")
+    find('[name=order]').select_option("old")
+    expect(first.locator("time")).to_have_attribute("datetime", "2009-01-01")
+    query.fill("OpenAI")
+    expect(results).to_contain_text("No matches")
+    for _ in range(5):
+        find("aside button").last.click()
+    expect(results).to_contain_text("No matches")
+    find("aside button").last.click()
+    expect(first).to_contain_text("OpenAI announces")
+    expect(first.locator('a')).to_have_attribute("href", "https://openai.com/index/introducing-openai/")
+    find("aside button").last.click()
+    news.click()
+    find('.tools button[type=reset]').click()
+    expect(first.locator("time")).to_have_attribute("datetime", "2016-03-01")
+    find('footer [title=Calendar]').click()
+    find("article button").click()
+    news.click()
+    query.fill("OpenAI")
+    expect(results).to_contain_text("No matches")
+    page.reload()
+    find('footer [title=Notebook]').click()
+    assert "iPad" in find("textarea").input_value()
+    find('footer [title=Exchange]').click()
+    page.get_by_text("Search news for Apple").click()
+    expect(query).to_have_value("Apple")
+    query.fill("BTC")
+    expect(first).to_contain_text("Bitcoin", ignore_case=True)
+    page.set_viewport_size({"width": 375, "height": 750})
+    find('.range').click()
+    find('.today').click()
+    expect(results).to_contain_text("No matches")
+    assert find("section").evaluate("el => el.scrollWidth <= el.clientWidth")
+    query.fill("")
+    find("aside button").first.click()
+    expect(first.locator("time")).to_have_attribute("datetime", "2010-01-02")
+    expect(find("[name=start]")).to_have_value("2010-01-02")
+    assert not errors, errors
+
+
+with sync_playwright() as pw:
+    with pw.chromium.launch(executable_path=shutil.which("chromium")) as browser:
+        check(browser.new_page())
+        print("News checks passed")

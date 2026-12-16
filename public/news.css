@@ -1,0 +1,218 @@
+#journal {
+  --ink: #192e43;
+  --rule: #d8dfe5;
+  color: var(--ink);
+  height: min(660px, calc(100dvh - 125px));
+  display: flex;
+  flex-direction: column;
+  background: #fffefa;
+}
+.mast,
+.searchline,
+.tools,
+.pager,
+.credit,
+.dateline,
+.dates:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mast {
+  justify-content: space-between;
+  align-items: end;
+  margin: 16px 21px 0;
+  border-bottom: 4px double var(--ink);
+  padding-bottom: 8px;
+}
+.mast small,
+.dateline strong {
+  color: #963526;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.mast h1 {
+  font:
+    bold 31px/1.1 Georgia,
+    serif;
+  letter-spacing: -1px;
+  margin: 2px 0 0;
+}
+.mast time {
+  font:
+    italic 15px Georgia,
+    serif;
+  padding-bottom: 3px;
+  white-space: nowrap;
+}
+#journal form {
+  padding: 13px 20px 10px;
+}
+.searchline input {
+  flex: 1;
+  min-width: 0;
+  background: white;
+  border: 1px solid #95a7ba;
+  box-shadow: inset 0 1px 3px #18345620;
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+.searchline button {
+  padding: 8px 20px;
+}
+.tools,
+.dates {
+  margin-top: 9px;
+  flex-wrap: wrap;
+}
+.tools button,
+.tools select,
+.dates button,
+.dates input,
+.pager button {
+  font:
+    13px Arial,
+    sans-serif;
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 5px 7px;
+  border: 1px solid #c5cfd7;
+  background: #fff;
+  cursor: pointer;
+}
+.tools button[type="reset"] {
+  margin-left: auto;
+}
+.dates {
+  font-size: 12px;
+}
+.dates input {
+  width: auto;
+}
+#journal .count {
+  background: #edf2f6;
+  padding: 7px 21px;
+  color: #425870;
+  font-size: 12px;
+  border-block: 1px solid var(--rule);
+}
+.results {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  padding: 0 21px;
+  scrollbar-color: #abbaca transparent;
+  overflow-wrap: anywhere;
+}
+.brief {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.dateline time {
+  font-size: 12px;
+  color: #52637a;
+}
+.brief p {
+  font:
+    17px/1.38 Georgia,
+    serif;
+  margin: 6px 0;
+}
+.brief:first-child p {
+  font-size: 21px;
+}
+.credit,
+.attribution {
+  font-size: 12px;
+  color: #516378;
+}
+#journal a,
+.credit button {
+  color: #145c94;
+}
+.credit a,
+.credit button {
+  white-space: nowrap;
+}
+.credit button {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+}
+.credit button:hover {
+  text-decoration: underline;
+}
+.attribution {
+  border-top: 1px solid var(--rule);
+  padding: 8px 20px;
+  font-size: 11px;
+}
+.pager,
+.empty {
+  padding: 20px 0;
+  justify-content: center;
+}
+@media (max-width: 970px) {
+  #journal {
+    height: min(640px, calc(100dvh - 219px));
+  }
+}
+@media (max-width: 600px) {
+  .mast {
+    margin: 10px 12px 0;
+  }
+  .mast h1 {
+    font-size: 22px;
+  }
+  .mast time {
+    font-size: 12px;
+  }
+  .mast small {
+    font-size: 9px;
+  }
+  #journal form,
+  .attribution,
+  #journal .count {
+    padding: 7px 12px;
+  }
+  .tools,
+  .dates,
+  .credit {
+    gap: 5px;
+  }
+  .tools button,
+  .tools select,
+  .dates button,
+  .dates input {
+    font-size: 12px;
+    padding: 5px 3px;
+  }
+  .results {
+    padding: 0 12px;
+  }
+  .brief p,
+  .brief:first-child p {
+    font-size: 16px;
+  }
+  .attribution {
+    font-size: 10px;
+  }
+}
+@media (max-height: 600px) {
+  main:has(#journal) {
+    top: 90px;
+    transform: translateX(-50%);
+  }
+  main:has(#journal) section {
+    max-height: calc(100dvh - 190px);
+  }
+  #journal {
+    height: auto;
+    min-height: 220px;
+  }
+  .results {
+    overflow: visible;
+  }
+}

@@ -47,48 +47,6 @@ let s = JSON.parse(localStorage.getItem(key)) || fresh(1),
   days,
   quote;
 const end = "2016-03-01";
-const stories = [
-  [
-    "2010-01-01",
-    "A new decade begins",
-    "The US stock market is closed today. Exchange shows the previous close. You can trade at that price in this simulation.",
-  ],
-  [
-    "2010-01-27",
-    "Apple introduces the iPad",
-    "The new tablet starts at $499. Will people find room for a third device between a phone and a laptop?",
-  ],
-  [
-    "2010-07-18",
-    "Bitcoin arrives on Exchange",
-    "Our first recorded Bitcoin price is $0.08584. What would make you trust an online currency?",
-  ],
-  [
-    "2011-02-16",
-    "Watson wins Jeopardy!",
-    "IBM’s computer beats two champions. What else can a machine that answers questions do?",
-  ],
-  [
-    "2012-10-01",
-    "A leap in image recognition",
-    "AlexNet wins the ImageNet competition. Its researchers trained the network using graphics processors.",
-  ],
-  [
-    "2014-01-27",
-    "Google acquires DeepMind",
-    "A London team working on learning algorithms joins Google. Who decides what these systems learn to do?",
-  ],
-  [
-    "2015-12-11",
-    "OpenAI launches",
-    "A new research organization says its aim is to benefit humanity. How would you measure that?",
-  ],
-  [
-    "2016-03-01",
-    "The archive ends here",
-    "Write down one prediction you got wrong. Try another life and change just one decision.",
-  ],
-];
 function openApp(i) {
   app = i;
   main.style.cssText = "";
@@ -174,7 +132,7 @@ function market() {
  <div class="row"><label>$ <input id="amount" type="number" step=".01" min=".01" value="${Math.min(100, Math.floor(s.cash))}"></label>
  <button class="primary" onclick="trade(false)">Buy</button><button onclick="trade(true)" ${s.units[i] ? "" : "disabled"}>Sell all</button></div><p id="status" role="status"></p>`
      : "Trading opens July 18, 2010."
- }</article><div class="bar">Available cash &nbsp; <b>${money(s.cash)}</b></div>`;
+ }</article><div class="bar row"><button onclick="journal.reset(names[selected]);openApp(3)">Search news for ${names[i]}</button><span>Available cash &nbsp; <b>${money(s.cash)}</b></span></div>`;
 }
 function content(total) {
   switch (app) {
@@ -185,15 +143,7 @@ function content(total) {
     case 2:
       return `<article><small>NET WORTH</small><h1>${money(total)}</h1>Cash &nbsp; ${money(s.cash)} · Investments &nbsp; ${money(total - s.cash)}<p>Monthly income &nbsp; +$500</p>${symbols.map((a, i) => (s.units[i] ? `<p>${a} · ${money(s.units[i] * quote[i])}</p>` : "")).join("")}<h3>Activity</h3>${s.log.join("<br>")}<br>Jan 1, 2010 · Opening balance $1,000</article>`;
     case 3:
-      return (
-        "<article>" +
-        stories
-          .filter((a) => a[0] <= s.d)
-          .reverse()
-          .map(([d, h, t]) => `<em>${date(d)}</em><h2>${h}</h2><p>${t}</p>`)
-          .join("") +
-        "</article>"
-      );
+      return '<div id="journal"></div>';
     case 4:
       return '<article><h1>Notes across lives</h1><textarea placeholder="What would you do differently next time?"></textarea>Saved on this browser across every life.</article>';
     case 5:
@@ -204,6 +154,7 @@ function restart() {
   if (confirm("Reset your money and date? Your notes will stay.")) {
     s = fresh(s.life + 1);
     selected = 0;
+    journal.reset();
     openApp(0);
   }
 }
@@ -229,6 +180,7 @@ function draw() {
   main.hidden = app < 0;
   if (app >= 0) {
     main.innerHTML = `<header>${icon(app)} ${apps[app]}<button aria-label="Minimize" onclick="openApp(-1)">−</button><button aria-label="Close" onclick="openApp(-1)">×</button></header><section>${content(total)}</section>`;
+    if (app === 3) journal.mount($("#journal"), s.d);
     if (app === 4) {
       let note = $("textarea");
       note.value = localStorage.notes || "";

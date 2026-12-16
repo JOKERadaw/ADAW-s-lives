@@ -6,11 +6,11 @@ The longer story explores AI alignment through decisions about research, incenti
 
 ## Architecture
 
-The browser loads a date-keyed JSON table once. Each row holds Apple, Microsoft, Starbucks, IBM and Bitcoin in that order. Zero means unavailable. game.js owns the calendar, trades, local storage and six app views. sky.js paints the seeded landscape. No server processes player data.
+The browser loads a date-keyed JSON table once. Each row holds Apple, Microsoft, Starbucks, IBM and Bitcoin in that order. Zero means unavailable. game.js owns the calendar, trades, local storage and six app views. sky.js paints the seeded landscape. news.js loads yearly archives on demand through the current year, then enforces the exact day cutoff before filtering, sorting and pagination. Future entries in static files are visible to anyone inspecting the data. The game sends no searches or notes to a server.
 
 ## Roadmap
 
 1. Extend verified price coverage, add liquidity limits and test the economy with players.
-2. Add searchable historical pages and simulated correspondence. Introduce a collector that proposes dated records with sources, rights and human review.
+2. Extend the news archive with additional sources and historical page snapshots. Add simulated correspondence. Review new sources for accuracy and reuse rights.
 3. Model interventions and branch away from history. Keep generated dialogue separate from economic rules.
 4. Test contrasting alignment scenarios with contributors. Ask players to reflect on their assumptions after each life.
